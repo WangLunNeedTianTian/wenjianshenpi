@@ -1,0 +1,104 @@
+/* 页面整体 */
+.container {
+  background: #f5f7fb;
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+.logo {
+  width: 100%;
+  display: block;
+}
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  width: calc(100% - 100rpx);
+  margin: 30rpx 20rpx;
+  box-shadow: 0 6rpx 18rpx rgba(0, 0, 0, 0.06);
+}
+.card-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  color: #333;
+}
+/* 流程管理部分 */
+.flow-modules {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 20rpx;
+}
+.flow-item {
+  background: #f8faff;
+  border-radius: 20rpx;
+  padding: 30rpx 20rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s;
+}
+.flow-item:active {
+  transform: scale(0.97);
+}
+.flow-item.new {
+  background: linear-gradient(135deg, #eaf3ff, #dceeff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.big-plus {
+  font-size: 68rpx;
+  color: #005bac;
+  margin-bottom: 12rpx;
+}
+.flow-text {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+.flow-count {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #e64340;
+}
+/* 待办部分 */
+.todo-list {
+  margin-top: 20rpx;
+}
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.todo-title {
+  font-size: 30rpx;
+  width: 30%;
+  font-weight: 500;
+  color: #333;
+}
+.todo-date {
+  font-size: 26rpx;
+  width: 50%;
+  color: #666;
+}
+.todo-status {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #f56c6c;
+}
+.todo-empty {
+  text-align: center;
+  color: #999;
+  font-size: 26rpx;
+  margin: 20rpx 0;
+}
+.more {
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  color: #005bac;
+  text-align: right;
+}

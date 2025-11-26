@@ -1,0 +1,58 @@
+.container {
+  padding: 20rpx;
+  background: #f5f7fb;
+  min-height: 100vh;
+}
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin: 20rpx 0;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 新增：将 card 分为内容 + 操作区 */
+.card-content {
+  padding: 10rpx 10rpx 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 10rpx;
+}
+
+.info {
+  font-size: 28rpx;
+  color: #555;
+  margin-bottom: 12rpx;
+}
+.label {
+  font-weight: bold;
+  color: #333;
+}
+.status {
+  font-size: 28rpx;
+  color: #f90;
+  font-weight: bold;
+  margin-top: 10rpx;
+}
+
+/* 新增：删除按钮样式 */
+.delete-btn {
+  font-size: 26rpx;
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #f56c6c;
+  background: #ffffff;
+  color: #f56c6c;
+}
+
+.empty {
+  text-align: center;
+  margin-top: 150rpx;
+  font-size: 28rpx;
+  color: #999;
+}

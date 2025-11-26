@@ -1,0 +1,72 @@
+<view class="container">
+  <!-- 提交人信息 -->
+  <view class="card">
+    <view class="section-title">提交人信息</view>
+    <view class="info-item">姓名：{{userInfo.name}}</view>
+    <view class="info-item">部门：{{userInfo.department}}</view>
+    <view class="info-item">联系方式：{{userInfo.phone}}</view>
+  </view>
+
+  <!-- 审批主题 -->
+  <view class="card">
+    <view class="section-title">审批主题</view>
+    <input 
+      placeholder="请输入审批主题" 
+      bindinput="onSubjectInput" 
+      value="{{approvalSubject}}" 
+      class="{{validationErrors.subject ? 'error-input' : ''}}"
+    />
+  </view>
+
+  <!-- 文件上传 -->
+  <view class="card">
+    <view class="section-title">文件上传</view>
+    <view class="upload-box {{validationErrors.files ? 'error-input' : ''}}" bindtap="chooseFile">
+      <image src="../../images/upload.png" class="upload-icon"></image>
+      <view class="upload-text">支持格式：Word、PDF、图片、文字等</view>
+    </view>
+    <view wx:for="{{files}}" wx:key="index" class="file-item" bindtap="previewFile" data-index="{{index}}">
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- 审核流程设置 -->
+  <view class="card">
+    <view class="section-title">审核流程设置</view>
+    <view wx:for="{{approvers}}" wx:key="index" class="approver-row">
+      <view class="approver-label">第{{index+1}}级审核人：</view>
+      <picker 
+        mode="selector" 
+        range="{{userLevelList[index]}}" 
+        bindchange="onApproverChange" 
+        data-index="{{index}}"
+        disabled="{{index > 0 && !approvers[index-1]}}"
+      >
+        <view class="picker {{validationErrors['approver' + index] ? 'error-input' : ''}}">
+          {{item || '添加'}}
+        </view>
+      </picker>
+    </view>
+    <view class="btn-row">
+      <button size="mini" bindtap="addApprover" wx:if="{{approvers.length < 5}}">+ 增加审核人</button>
+      <button size="mini" bindtap="removeApprover" wx:if="{{approvers.length > 3}}">- 删除审核人</button>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="card">
+    <view class="section-title">备注：</view>
+    <textarea 
+      placeholder="请输入备注信息" 
+      bindinput="onRemarkInput" 
+      value="{{remark}}"
+      class="{{validationErrors.remark ? 'error-input' : ''}}"
+    ></textarea>
+  </view>
+
+  <!-- 底部操作按钮 -->
+  <view class="footer">
+    <button class="save-btn" bindtap="saveApproval">保存草稿</button>
+    <button class="submit-btn" bindtap="submitApproval">提交审批</button>
+  </view>
+</view>

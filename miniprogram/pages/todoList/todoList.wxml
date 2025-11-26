@@ -1,0 +1,21 @@
+<view class="container">
+  <!-- 列表 -->
+  <block wx:for="{{todoList}}" wx:key="_id">
+    <view class="card" bindtap="goPending" data-id="{{item._id}}">
+      <view class="info"><text class="label">提交人姓名：</text>{{item.submitterName}}</view>
+      <view class="info"><text class="label">提交人部门：</text>{{item.submitterDepartment}}</view>
+      <view class="info"><text class="label">联系方式：</text>{{item.submitterContact}}</view>
+      <view class="info"><text class="label">提交时间：</text>{{item.submitTime}}</view>
+      <view class="info"><text class="label">审批主题：</text>{{item.approvalSubject}}</view>
+    </view>
+  </block>
+
+  <!-- 空状态 -->
+  <view wx:if="{{todoList.length === 0 && !loading}}" class="empty">
+    待办为空
+  </view>
+
+  <!-- 加载中/没有更多 -->
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+  <view wx:elif="{{!hasMore && todoList.length > 0}}" class="nomore">没有更多了</view>
+</view>

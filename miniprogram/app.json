@@ -1,0 +1,25 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/changepassword/changepassword",
+    "pages/newApproval/newApproval",
+    "pages/approvalHistory/approvalHistory",
+    "pages/draftBox/draftBox",
+    "pages/submitted/submitted",
+    "pages/submittedDetail/submittedDetail",
+    "pages/draftDetail/draftDetail",
+    "pages/todoList/todoList",
+    "pages/pending/pending"
+  ],
+  "window": {
+    "backgroundColor": "#F6F6F6",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F6F6F6",
+    "navigationBarTitleText": "文件审核小程序",
+    "navigationBarTextStyle": "black"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

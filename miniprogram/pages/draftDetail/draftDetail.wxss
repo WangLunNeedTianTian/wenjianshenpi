@@ -1,0 +1,125 @@
+.container {
+  padding: 20rpx 0;
+  background: #f5f6fa;
+  min-height: 100vh;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin: 0 auto 30rpx auto;
+  width: calc(100% - 120rpx);
+  box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.05);
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.info-item {
+  font-size: 28rpx;
+  margin-bottom: 10rpx;
+}
+
+input, textarea, .picker {
+  border-radius: 10rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+}
+
+input, textarea {
+  width: 100%;
+  border: 2rpx solid #ddd;
+}
+
+textarea {
+  min-height: 120rpx;
+}
+
+.upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 2rpx dashed #ccc;
+  border-radius: 20rpx;
+  padding: 40rpx 0;
+}
+
+.upload-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.upload-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.file-item {
+  padding: 20rpx;
+  background: #f0f0f0;
+  border-radius: 10rpx;
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #007aff;
+}
+
+.approver-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.approver-label {
+  width: 200rpx;
+  font-size: 28rpx;
+}
+
+.picker {
+  flex: 1;
+  padding: 20rpx;
+  background: #f7f7f7;
+  color: #333;
+}
+
+.btn-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20rpx;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  padding: 20rpx 40rpx;
+  gap: 20rpx;
+  width: 500rpx;
+}
+
+.save-btn {
+  width: 30%;
+  margin-right: 20rpx;
+  background: #8bc34a;
+  color: white;
+  border-radius: 30rpx;
+  padding: 20rpx;
+  font-size: 32rpx;
+}
+
+.submit-btn {
+  width: 30%;
+  background: #4a90e2;
+  color: white;
+  border-radius: 30rpx;
+  padding: 20rpx;
+  font-size: 32rpx;
+}
+
+/* 错误高亮 */
+.error-input {
+  border-color: #f44336 !important;
+}

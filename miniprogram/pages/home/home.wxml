@@ -1,0 +1,51 @@
+<!-- pages/home/home.wxml -->
+<view class="container">
+  <!-- 顶部 Logo -->
+  <image src="/images/logo.png" class="logo" mode="widthFix"></image>
+
+  <!-- 流程管理 -->
+  <view class="card">
+    <view class="card-title">流程管理</view>
+    <view class="flow-modules">
+      <!-- 新建流程 -->
+      <view class="flow-item new" bindtap="goNewApproval">
+        <text class="big-plus">＋</text>
+        <text class="flow-text">新建流程</text>
+      </view>
+
+      <!-- 已提交审批 -->
+      <view class="flow-item" bindtap="goSubmitted">
+        <text class="flow-text">我的申请</text>
+        <text class="flow-count">{{submittedCount}}个流程</text>
+      </view>
+
+      <!-- 我的草稿箱 -->
+      <view class="flow-item" bindtap="goDraftBox">
+        <text class="flow-text">我的草稿</text>
+        <text class="flow-count">{{draftCount}}个草稿</text>
+      </view>
+
+      <!-- 审批记录 -->
+      <view class="flow-item" bindtap="goApprovalHistory">
+        <text class="flow-text">我的审批</text>
+        <text class="flow-count">{{historyCount}}个审批</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的待办（仅非L0显示） -->
+  <view class="card" wx:if="{{showTodo}}">
+    <view class="card-title">我的待办</view>
+    <view class="todo-list">
+      <block wx:for="{{todoList}}" wx:key="_id">
+        <view class="todo-item" bindtap="goPending" data-id="{{item._id}}">
+          <text class="todo-title">{{item.approvalSubject}}</text>
+          <text class="todo-date">{{item.submitTime}}</text>
+          <text class="todo-status">待审批</text>
+        </view>
+      </block>
+      <view wx:if="{{todoList.length === 0}}" class="todo-empty">暂无待办</view>
+    </view>
+    <view class="more" bindtap="goMoreTodo" wx:if="{{todoList.length > 0}}">查看更多 ></view>
+  </view>
+</view>

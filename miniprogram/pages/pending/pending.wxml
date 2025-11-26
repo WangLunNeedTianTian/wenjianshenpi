@@ -1,0 +1,54 @@
+<view class="container">
+  <view class="card" wx:if="{{item}}">
+    <view class="info"><text class="label">提交人姓名：</text>{{item.submitterName}}</view>
+    <view class="info"><text class="label">提交人部门：</text>{{item.submitterDepartment}}</view>
+    <view class="info"><text class="label">联系方式：</text>{{item.submitterContact}}</view>
+    <view class="info"><text class="label">提交时间：</text>{{item.submitTime}}</view>
+    <view class="info"><text class="label">审批主题：</text>{{item.approvalSubject}}</view>
+
+    <!-- 审批内容（可预览文件） -->
+    <view class="info">
+      <text class="label">审批的内容：</text>
+      <block wx:for="{{item.uploadedFiles}}" wx:for-item="file" wx:for-index="index" wx:key="index">
+        <view class="file-item" bindtap="previewFile" data-fileid="{{file.fileID}}" data-name="{{file.name}}">
+          <text class="file-name">{{file.name}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="info"><text class="label">共有几级审核人：</text>{{item.reviewerLevelCount}}</view>
+    <view class="info"><text class="label">第一级审核人：</text>{{item.firstReviewerName}}</view>
+    <view class="info"><text class="label">第一级审核状态：</text>{{item.firstReviewStatus}}</view>
+    <view class="info"><text class="label">第二级审核人：</text>{{item.secondReviewerName}}</view>
+    <view class="info"><text class="label">第二级审核状态：</text>{{item.secondReviewStatus}}</view>
+    <view class="info"><text class="label">第三级审核人：</text>{{item.thirdReviewerName}}</view>
+    <view class="info"><text class="label">第三级审核状态：</text>{{item.thirdReviewStatus}}</view>
+    <view class="info" wx:if="{{item.fourthReviewerName}}"><text class="label">第四级审核人：</text>{{item.fourthReviewerName}}</view>
+    <view class="info" wx:if="{{item.fourthReviewerName}}"><text class="label">第四级审核状态：</text>{{item.fourthReviewStatus}}</view>
+    <view class="info" wx:if="{{item.fifthReviewerName}}"><text class="label">第五级审核人：</text>{{item.fifthReviewerName}}</view>
+    <view class="info" wx:if="{{item.fifthReviewerName}}"><text class="label">第五级审核状态：</text>{{item.fifthReviewStatus}}</view>
+    <view class="info"><text class="label">备注：</text>{{item.remarks}}</view>
+  </view>
+
+  <view wx:if="{{!item && !loading}}" class="empty">未找到该记录</view>
+
+  <!-- 底部审批操作条（当前用户具备审批权限时显示） -->
+  <view class="footer" wx:if="{{item && canReview}}">
+    <textarea
+      class="input"
+      placeholder="请输入审批意见（可选，最多300字）"
+      maxlength="300"
+      auto-height
+      value="{{approvalComment}}"
+      bindinput="onCommentInput"
+      placeholder-style="color:#bbb"
+    />
+    <view class="btns">
+      <button class="btn reject" bindtap="onReject" loading="{{acting}}" disabled="{{acting}}">审批不通过</button>
+      <button class="btn approve" bindtap="onApprove" loading="{{acting}}" disabled="{{acting}}">审批通过</button>
+    </view>
+  </view>
+
+  <!-- 占位，避免底部被覆盖 -->
+  <view class="footer-spacer"></view>
+</view>

@@ -1,0 +1,11 @@
+<view class="container">
+  <view class="card" wx:for="{{list}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+    <view class="info"><text class="label">提交人姓名：</text>{{item.submitterName}}</view>
+    <view class="info"><text class="label">提交人部门：</text>{{item.submitterDepartment}}</view>
+    <view class="info"><text class="label">联系方式：</text>{{item.submitterContact}}</view>
+    <view class="info"><text class="label">提交时间：</text>{{item.submitTime}}</view>
+    <view class="info"><text class="label">审批主题：</text>{{item.approvalSubject}}</view>
+    <view class="status">审批状态：{{item.approvalStatus}}</view>
+  </view>
+  <view wx:if="{{list.length === 0}}" class="empty">暂无提交待审批的记录</view>
+</view>

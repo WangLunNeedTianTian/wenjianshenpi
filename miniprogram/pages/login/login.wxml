@@ -1,0 +1,17 @@
+<view class="container">
+  <!-- 背景图片 -->
+  <image class="bg" mode="aspectFill"></image>
+  <image class="bg" src="/images/background.jpg" mode="aspectFill"></image>
+
+  <!-- 半透明卡片 -->
+  <view class="login-card">
+    <view class="title">用户登录</view>
+
+    <input class="input" placeholder="请输入姓名" bindinput="onNameInput" />
+    <input class="input" placeholder="请输入密码" password="true" bindinput="onPasswordInput" />
+
+    <button class="login-btn" type="primary" bindtap="onLogin">登录</button>
+
+    <view class="msg">{{msg}}</view>
+  </view>
+</view>
